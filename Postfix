@@ -1,0 +1,56 @@
+def evaluate_postfix(expression):
+    stack = []
+
+    for token in expression.split():
+
+        if token.lstrip('-').isdigit():
+            stack.append(int(token))
+        elif token == 'not':
+
+            a = stack.pop()
+            stack.append(not a)
+        else:
+            b = stack.pop()
+            a = stack.pop()
+
+
+            if token == '+':
+                stack.append(a + b)
+            elif token == '-':
+                stack.append(a - b)
+            elif token == '*':
+                stack.append(a * b)
+            elif token == '/':
+                stack.append(a // b)
+
+            elif token == '<':
+                stack.append(a < b)
+            elif token == '>':
+                stack.append(a > b)
+            elif token == '<=':
+                stack.append(a <= b)
+            elif token == '>=':
+                stack.append(a >= b)
+            elif token == '==':
+                stack.append(a == b)
+            elif token == '!=':
+                stack.append(a != b)
+
+            elif token == 'and':
+                stack.append(a and b)
+            elif token == 'or':
+                stack.append(a or b)
+
+            else:
+                print("Unknown operator:", token)  
+
+    return stack.pop()
+
+
+expr1 = "2 3 * 5 4 * + 9 -"
+print("Postfix Arithmetic:", evaluate_postfix(expr1))   
+
+
+expr2 = "5 3 >"
+print("5 > 3:", evaluate_postfix(expr2))             
+           
