@@ -1,0 +1,48 @@
+def evaluate_prefix(expression):
+    stack = []
+    tokens = expression.split()[::-1]
+
+    for token in tokens:
+        if token.lstrip('-').isdigit():
+            stack.append(int(token))
+        elif token == 'not':
+            a = stack.pop()
+            stack.append(not a)
+        else:
+            a = stack.pop()
+            b = stack.pop()
+
+            if token == '+':
+                stack.append(a + b)
+            elif token == '-':
+                stack.append(a - b)
+            elif token == '*':
+                stack.append(a * b)
+            elif token == '/':
+                stack.append(a // b)
+            elif token == '<':
+                stack.append(a < b)
+            elif token == '>':
+                stack.append(a > b)
+            elif token == '<=':
+                stack.append(a <= b)
+            elif token == '>=':
+                stack.append(a >= b)
+            elif token == '==':
+                stack.append(a == b)
+            elif token == '!=':
+                stack.append(a != b)
+            elif token == 'and':
+                stack.append(a and b)
+            elif token == 'or':
+                stack.append(a or b)
+            else:
+                print("Unknown operator:", token)
+
+    return stack.pop()
+
+
+expr1 = "- + * 2 3 * 5 4 9"
+print("Prefix Arithmetic:", evaluate_prefix(expr1))
+expr2 = "and > 5 3 < 2 4"
+print("Prefix Logical:", evaluate_prefix(expr2))
